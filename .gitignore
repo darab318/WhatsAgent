@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+dist/
+release/
+out/
+coverage/
+
+# Local runtime stores, backups, and secrets
+.env
+.env.*
+whatsagent-store.json
+store.json
+*.bak
+*.tmp
+*.corrupt.*
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp

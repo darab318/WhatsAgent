@@ -1,0 +1,49 @@
+{
+  "name": "whatsagent",
+  "version": "0.2.0",
+  "description": "Cross-platform AI-agent-ready desktop wrapper for WhatsApp with Human-in-the-Loop approvals, bulk campaign pacing, MCP server, and universal REST API.",
+  "main": "dist/main/index.js",
+  "bin": {
+    "whatsagent-mcp": "dist/cli/mcp-stdio.js",
+    "whatsagent-cli": "dist/cli/cli.js"
+  },
+  "scripts": {
+    "dev": "npm run build:main && concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build:main": "tsc -p tsconfig.node.json && node scripts/bundle-mcp-stdio.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "start:demo": "npm run build && cross-env WHATSAGENT_DEMO=1 electron .",
+    "mcp:stdio": "node dist/cli/mcp-stdio.js",
+    "cli": "node dist/cli/cli.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "package:win": "npm run build && electron-builder --win",
+    "package:mac": "npm run build && electron-builder --mac",
+    "package:linux": "npm run build && electron-builder --linux"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@wppconnect/wa-js": "^4.8.6",
+    "express": "^5.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  }
+}
